@@ -1,0 +1,14 @@
+{
+  "name": "fuerza-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FuerZA — App de entrenamiento de fuerza",
+  "scripts": {
+    "dev": "serve public",
+    "build": "echo 'Static site — no build required'",
+    "start": "serve public"
+  },
+  "dependencies": {
+    "serve": "^14.2.0"
+  }
+}
