@@ -214,13 +214,66 @@ const fD=ts=>new Date(ts).toLocaleDateString('es-AR',{day:'2-digit',month:'short
 const isDeload=()=>{const h=gHist();return h.length>=12&&h.length%12>=9;};
 const deloadSess=()=>Math.max(0,12-(gHist().length%12));
 
-// ── Muscle SVG ───────────────────────────────────────────────
+// ── Muscle SVG (CSS animation — mobile Chrome compatible) ─────
 function muscleSVG(side,mData){
-  const skin='#162438',out='#1e3550',PRI='#00D4FF',SEC='#FF9500',EST='rgba(74,158,255,0.5)';
-  function c(m){if(!mData)return skin;if(mData.pri&&mData.pri.some(x=>m.includes(x)||x.includes(m)))return PRI;if(mData.sec&&mData.sec.some(x=>m.includes(x)||x.includes(m)))return SEC;if(mData.est&&mData.est.some(x=>m.includes(x)||x.includes(m)))return EST;return skin;}
-  function anim(m){if(c(m)===skin)return '';return `<animate attributeName="opacity" values="1;0.5;1" dur="1.3s" repeatCount="indefinite"/>`;}
-  if(side==='front')return `<svg viewBox="0 0 100 180" width="80" height="145" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="13" rx="9" ry="11" fill="#1e2e40" stroke="${out}" stroke-width="0.5"/><rect x="44" y="23" width="12" height="7" rx="2" fill="#1a2a38" stroke="${out}" stroke-width="0.4"/><path d="M36 29 Q50 25 64 29 L60 41 Q50 37 40 41Z" fill="${c('trapecio')}" stroke="${out}" stroke-width="0.4">${anim('trapecio')}</path><ellipse cx="32" cy="39" rx="6" ry="9" fill="${c('deltoides')}" stroke="${out}" stroke-width="0.4">${anim('deltoides')}</ellipse><ellipse cx="68" cy="39" rx="6" ry="9" fill="${c('deltoides')}" stroke="${out}" stroke-width="0.4">${anim('deltoides')}</ellipse><path d="M40 31 Q50 29 60 31 L61 51 Q50 55 39 51Z" fill="${c('pectoral')}" stroke="${out}" stroke-width="0.4">${anim('pectoral')}</path><path d="M44 55 L56 55 L57 79 L43 79Z" fill="#1a2a38" stroke="${out}" stroke-width="0.4"/><line x1="50" y1="55" x2="50" y2="79" stroke="${out}" stroke-width="0.3"/><line x1="44" y1="62" x2="56" y2="62" stroke="${out}" stroke-width="0.3"/><line x1="44" y1="70" x2="56" y2="70" stroke="${out}" stroke-width="0.3"/><ellipse cx="27" cy="51" rx="5" ry="11" fill="${c('biceps')}" stroke="${out}" stroke-width="0.4">${anim('biceps')}</ellipse><ellipse cx="73" cy="51" rx="5" ry="11" fill="${c('biceps')}" stroke="${out}" stroke-width="0.4">${anim('biceps')}</ellipse><ellipse cx="25" cy="52" rx="3" ry="9" fill="${c('triceps')}" stroke="${out}" stroke-width="0.3">${anim('triceps')}</ellipse><ellipse cx="75" cy="52" rx="3" ry="9" fill="${c('triceps')}" stroke="${out}" stroke-width="0.3">${anim('triceps')}</ellipse><ellipse cx="25" cy="67" rx="4" ry="9" fill="${c('antebrazo')}" stroke="${out}" stroke-width="0.3">${anim('antebrazo')}</ellipse><ellipse cx="75" cy="67" rx="4" ry="9" fill="${c('antebrazo')}" stroke="${out}" stroke-width="0.3">${anim('antebrazo')}</ellipse><ellipse cx="42" cy="84" rx="9" ry="7" fill="${c('gluteos')}" stroke="${out}" stroke-width="0.3">${anim('gluteos')}</ellipse><ellipse cx="58" cy="84" rx="9" ry="7" fill="${c('gluteos')}" stroke="${out}" stroke-width="0.3">${anim('gluteos')}</ellipse><ellipse cx="42" cy="104" rx="10" ry="21" fill="${c('cuadriceps')}" stroke="${out}" stroke-width="0.4">${anim('cuadriceps')}</ellipse><ellipse cx="58" cy="104" rx="10" ry="21" fill="${c('cuadriceps')}" stroke="${out}" stroke-width="0.4">${anim('cuadriceps')}</ellipse><ellipse cx="42" cy="127" rx="7" ry="5" fill="#1a2a38" stroke="${out}" stroke-width="0.3"/><ellipse cx="58" cy="127" rx="7" ry="5" fill="#1a2a38" stroke="${out}" stroke-width="0.3"/><ellipse cx="42" cy="146" rx="6" ry="13" fill="${c('tibial')}" stroke="${out}" stroke-width="0.3">${anim('tibial')}</ellipse><ellipse cx="58" cy="146" rx="6" ry="13" fill="${c('tibial')}" stroke="${out}" stroke-width="0.3">${anim('tibial')}</ellipse><ellipse cx="42" cy="161" rx="7" ry="4" fill="#1a2a38" stroke="${out}" stroke-width="0.3"/><ellipse cx="58" cy="161" rx="7" ry="4" fill="#1a2a38" stroke="${out}" stroke-width="0.3"/></svg>`;
-  return `<svg viewBox="0 0 100 180" width="80" height="145" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="13" rx="9" ry="11" fill="#1e2e40" stroke="${out}" stroke-width="0.5"/><rect x="44" y="23" width="12" height="7" rx="2" fill="#1a2a38" stroke="${out}" stroke-width="0.4"/><path d="M36 29 Q50 25 64 29 L62 49 Q50 45 38 49Z" fill="${c('trapecio')}" stroke="${out}" stroke-width="0.4">${anim('trapecio')}</path><ellipse cx="31" cy="39" rx="6" ry="9" fill="${c('deltoides')}" stroke="${out}" stroke-width="0.4">${anim('deltoides')}</ellipse><ellipse cx="69" cy="39" rx="6" ry="9" fill="${c('deltoides')}" stroke="${out}" stroke-width="0.4">${anim('deltoides')}</ellipse><path d="M38 47 Q32 59 34 77 L44 79 L44 49Z" fill="${c('dorsal')}" stroke="${out}" stroke-width="0.4">${anim('dorsal')}</path><path d="M62 47 Q68 59 66 77 L56 79 L56 49Z" fill="${c('dorsal')}" stroke="${out}" stroke-width="0.4">${anim('dorsal')}</path><path d="M40 37 Q50 33 60 37 L58 51 Q50 49 42 51Z" fill="${c('romboides')}" stroke="${out}" stroke-width="0.4">${anim('romboides')}</path><rect x="42" y="71" width="16" height="12" rx="3" fill="${c('lumbar')}" stroke="${out}" stroke-width="0.4">${anim('lumbar')}</rect><ellipse cx="26" cy="51" rx="5" ry="11" fill="${c('triceps')}" stroke="${out}" stroke-width="0.4">${anim('triceps')}</ellipse><ellipse cx="74" cy="51" rx="5" ry="11" fill="${c('triceps')}" stroke="${out}" stroke-width="0.4">${anim('triceps')}</ellipse><ellipse cx="42" cy="89" rx="11" ry="11" fill="${c('gluteos')}" stroke="${out}" stroke-width="0.4">${anim('gluteos')}</ellipse><ellipse cx="58" cy="89" rx="11" ry="11" fill="${c('gluteos')}" stroke="${out}" stroke-width="0.4">${anim('gluteos')}</ellipse><ellipse cx="42" cy="111" rx="9" ry="17" fill="${c('isquios')}" stroke="${out}" stroke-width="0.4">${anim('isquios')}</ellipse><ellipse cx="58" cy="111" rx="9" ry="17" fill="${c('isquios')}" stroke="${out}" stroke-width="0.4">${anim('isquios')}</ellipse><ellipse cx="42" cy="146" rx="7" ry="15" fill="${c('gemelos')}" stroke="${out}" stroke-width="0.4">${anim('gemelos')}</ellipse><ellipse cx="58" cy="146" rx="7" ry="15" fill="${c('gemelos')}" stroke="${out}" stroke-width="0.4">${anim('gemelos')}</ellipse><ellipse cx="42" cy="163" rx="7" ry="4" fill="#1a2a38" stroke="${out}" stroke-width="0.3"/><ellipse cx="58" cy="163" rx="7" ry="4" fill="#1a2a38" stroke="${out}" stroke-width="0.3"/></svg>`;
+  const skin='#162438',out='#1e3550',PRI='#00D4FF',SEC='#FF9500',EST='rgba(74,158,255,0.55)';
+  function c(m){
+    if(!mData)return skin;
+    if(mData.pri&&mData.pri.some(x=>m.includes(x)||x.includes(m)))return PRI;
+    if(mData.sec&&mData.sec.some(x=>m.includes(x)||x.includes(m)))return SEC;
+    if(mData.est&&mData.est.some(x=>m.includes(x)||x.includes(m)))return EST;
+    return skin;
+  }
+  function cls(m){return c(m)!==skin?' class="musc-ani"':'';}
+  if(side==='front')return `<svg viewBox="0 0 100 180" width="90" height="162" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="50" cy="13" rx="9" ry="11" fill="#1e2e40" stroke="${out}" stroke-width="0.5"/>
+    <rect x="44" y="23" width="12" height="7" rx="2" fill="#1a2a38" stroke="${out}" stroke-width="0.4"/>
+    <path d="M36 29 Q50 25 64 29 L60 41 Q50 37 40 41Z" fill="${c('trapecio')}" stroke="${out}" stroke-width="0.4"${cls('trapecio')}/>
+    <ellipse cx="32" cy="39" rx="6" ry="9" fill="${c('deltoides')}" stroke="${out}" stroke-width="0.4"${cls('deltoides')}/>
+    <ellipse cx="68" cy="39" rx="6" ry="9" fill="${c('deltoides')}" stroke="${out}" stroke-width="0.4"${cls('deltoides')}/>
+    <path d="M40 31 Q50 29 60 31 L61 51 Q50 55 39 51Z" fill="${c('pectoral')}" stroke="${out}" stroke-width="0.4"${cls('pectoral')}/>
+    <path d="M44 55 L56 55 L57 79 L43 79Z" fill="#1a2a38" stroke="${out}" stroke-width="0.4"/>
+    <line x1="50" y1="55" x2="50" y2="79" stroke="${out}" stroke-width="0.3"/>
+    <line x1="44" y1="62" x2="56" y2="62" stroke="${out}" stroke-width="0.3"/>
+    <line x1="44" y1="70" x2="56" y2="70" stroke="${out}" stroke-width="0.3"/>
+    <ellipse cx="27" cy="51" rx="5" ry="11" fill="${c('biceps')}" stroke="${out}" stroke-width="0.4"${cls('biceps')}/>
+    <ellipse cx="73" cy="51" rx="5" ry="11" fill="${c('biceps')}" stroke="${out}" stroke-width="0.4"${cls('biceps')}/>
+    <ellipse cx="25" cy="52" rx="3" ry="9" fill="${c('triceps')}" stroke="${out}" stroke-width="0.3"${cls('triceps')}/>
+    <ellipse cx="75" cy="52" rx="3" ry="9" fill="${c('triceps')}" stroke="${out}" stroke-width="0.3"${cls('triceps')}/>
+    <ellipse cx="25" cy="67" rx="4" ry="9" fill="${c('antebrazo')}" stroke="${out}" stroke-width="0.3"${cls('antebrazo')}/>
+    <ellipse cx="75" cy="67" rx="4" ry="9" fill="${c('antebrazo')}" stroke="${out}" stroke-width="0.3"${cls('antebrazo')}/>
+    <ellipse cx="42" cy="84" rx="9" ry="7" fill="${c('gluteos')}" stroke="${out}" stroke-width="0.3"${cls('gluteos')}/>
+    <ellipse cx="58" cy="84" rx="9" ry="7" fill="${c('gluteos')}" stroke="${out}" stroke-width="0.3"${cls('gluteos')}/>
+    <ellipse cx="42" cy="104" rx="10" ry="21" fill="${c('cuadriceps')}" stroke="${out}" stroke-width="0.4"${cls('cuadriceps')}/>
+    <ellipse cx="58" cy="104" rx="10" ry="21" fill="${c('cuadriceps')}" stroke="${out}" stroke-width="0.4"${cls('cuadriceps')}/>
+    <ellipse cx="42" cy="127" rx="7" ry="5" fill="#1a2a38" stroke="${out}" stroke-width="0.3"/>
+    <ellipse cx="58" cy="127" rx="7" ry="5" fill="#1a2a38" stroke="${out}" stroke-width="0.3"/>
+    <ellipse cx="42" cy="146" rx="6" ry="13" fill="${c('tibial')}" stroke="${out}" stroke-width="0.3"${cls('tibial')}/>
+    <ellipse cx="58" cy="146" rx="6" ry="13" fill="${c('tibial')}" stroke="${out}" stroke-width="0.3"${cls('tibial')}/>
+    <ellipse cx="42" cy="161" rx="7" ry="4" fill="#1a2a38" stroke="${out}" stroke-width="0.3"/>
+    <ellipse cx="58" cy="161" rx="7" ry="4" fill="#1a2a38" stroke="${out}" stroke-width="0.3"/>
+  </svg>`;
+  return `<svg viewBox="0 0 100 180" width="90" height="162" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="50" cy="13" rx="9" ry="11" fill="#1e2e40" stroke="${out}" stroke-width="0.5"/>
+    <rect x="44" y="23" width="12" height="7" rx="2" fill="#1a2a38" stroke="${out}" stroke-width="0.4"/>
+    <path d="M36 29 Q50 25 64 29 L62 49 Q50 45 38 49Z" fill="${c('trapecio')}" stroke="${out}" stroke-width="0.4"${cls('trapecio')}/>
+    <ellipse cx="31" cy="39" rx="6" ry="9" fill="${c('deltoides')}" stroke="${out}" stroke-width="0.4"${cls('deltoides')}/>
+    <ellipse cx="69" cy="39" rx="6" ry="9" fill="${c('deltoides')}" stroke="${out}" stroke-width="0.4"${cls('deltoides')}/>
+    <path d="M38 47 Q32 59 34 77 L44 79 L44 49Z" fill="${c('dorsal')}" stroke="${out}" stroke-width="0.4"${cls('dorsal')}/>
+    <path d="M62 47 Q68 59 66 77 L56 79 L56 49Z" fill="${c('dorsal')}" stroke="${out}" stroke-width="0.4"${cls('dorsal')}/>
+    <path d="M40 37 Q50 33 60 37 L58 51 Q50 49 42 51Z" fill="${c('romboides')}" stroke="${out}" stroke-width="0.4"${cls('romboides')}/>
+    <rect x="42" y="71" width="16" height="12" rx="3" fill="${c('lumbar')}" stroke="${out}" stroke-width="0.4"${cls('lumbar')}/>
+    <ellipse cx="26" cy="51" rx="5" ry="11" fill="${c('triceps')}" stroke="${out}" stroke-width="0.4"${cls('triceps')}/>
+    <ellipse cx="74" cy="51" rx="5" ry="11" fill="${c('triceps')}" stroke="${out}" stroke-width="0.4"${cls('triceps')}/>
+    <ellipse cx="42" cy="89" rx="11" ry="11" fill="${c('gluteos')}" stroke="${out}" stroke-width="0.4"${cls('gluteos')}/>
+    <ellipse cx="58" cy="89" rx="11" ry="11" fill="${c('gluteos')}" stroke="${out}" stroke-width="0.4"${cls('gluteos')}/>
+    <ellipse cx="42" cy="111" rx="9" ry="17" fill="${c('isquios')}" stroke="${out}" stroke-width="0.4"${cls('isquios')}/>
+    <ellipse cx="58" cy="111" rx="9" ry="17" fill="${c('isquios')}" stroke="${out}" stroke-width="0.4"${cls('isquios')}/>
+    <ellipse cx="42" cy="146" rx="7" ry="15" fill="${c('gemelos')}" stroke="${out}" stroke-width="0.4"${cls('gemelos')}/>
+    <ellipse cx="58" cy="146" rx="7" ry="15" fill="${c('gemelos')}" stroke="${out}" stroke-width="0.4"${cls('gemelos')}/>
+    <ellipse cx="42" cy="163" rx="7" ry="4" fill="#1a2a38" stroke="${out}" stroke-width="0.3"/>
+    <ellipse cx="58" cy="163" rx="7" ry="4" fill="#1a2a38" stroke="${out}" stroke-width="0.3"/>
+  </svg>`;
 }
 
 // ── PERFIL ────────────────────────────────────────────────────
@@ -484,7 +537,19 @@ function ST(tab){
 }
 
 // ── INIT ──────────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded',()=>{
+function initApp(){
   setSysStatus('ON');
   rPerfil();
+}
+// Dispara inmediatamente si el DOM ya está listo, sino espera
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
+// Fallback extra para mobile Chrome
+window.addEventListener('load', ()=>{
+  const perfil = document.getElementById('s-perfil');
+  if(perfil && perfil.innerHTML.trim()==='') initApp();
 });
+
